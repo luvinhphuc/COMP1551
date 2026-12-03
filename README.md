@@ -64,18 +64,3 @@ When you save a record, a form in [Views](Festify/Views) passes the request to [
 
 See the [database diagram](diagrams/ERD.png) for table relationships, the [class diagram](diagrams/Class%20Diagram.png) for the application model, and the [use case diagram](diagrams/Use%20Case.png) for user interactions.
 
-<details>
-<summary>Updating crew departments in older databases</summary>
-
-Festify reads department names and their display order from the `department` table. To add a department, insert a row with its `DepartmentName` and `SortOrder`.
-
-If `SHOW CREATE TABLE festifydb.crew` lists the `chk_crew_department` constraint, run the schema script from step 1. Then run the following migration once so the `crew` table accepts new departments.
-
-```sql
-USE festifydb;
-ALTER TABLE crew
-    DROP CHECK chk_crew_department,
-    ADD FOREIGN KEY (Department) REFERENCES department (DepartmentName);
-```
-
-</details>
