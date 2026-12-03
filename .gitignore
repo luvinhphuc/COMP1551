@@ -1,0 +1,14 @@
+**/bin/
+**/obj/
+artifacts/
+.vs/
+*.user
+*.suo
+.env
+.env.*
+!.env.example
+appsettings.local.json
+appsettings.*.local.json
+*.secrets.json
+
+.validation/

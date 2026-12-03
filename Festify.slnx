@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Festify/Festify.csproj" />
+  <Project Path="Festify.Tests/Festify.Tests.csproj" />
+</Solution>
